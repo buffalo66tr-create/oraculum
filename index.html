@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="la">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scriptura Oraculum</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { background-color: #0f0f0f; color: #d4af37; font-family: 'Times New Roman', serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .container { text-align: center; max-width: 450px; width: 100%; border: 2px solid #8a7355; padding: 40px 20px; border-radius: 4px; background-color: #161616; box-shadow: 0 0 30px rgba(138, 115, 85, 0.4); }
+        h1 { color: #d4af37; font-size: 28px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 3px; }
+        p.subtitle { font-size: 14px; color: #8a7355; margin-top: 0; margin-bottom: 30px; font-style: italic; }
+        textarea { width: 100%; height: 120px; background-color: #1f1f1f; border: 1px solid #8a7355; color: #e0d5c1; padding: 12px; border-radius: 4px; box-sizing: border-box; resize: none; font-size: 16px; margin-bottom: 25px; font-family: 'Courier New', monospace; }
+        button { background-color: #8a7355; color: #0f0f0f; border: 1px solid #d4af37; padding: 15px 30px; font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; width: 100%; }
+        #output { margin-top: 30px; min-height: 80px; font-size: 20px; line-height: 1.6; color: #e0d5c1; border-top: 1px dashed #444; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Scriptura Oraculum</h1>
+    <p class="subtitle">Interpres Linguae Mortuae v2.0</p>
+    
+    <textarea id="codeArea">scribere "An caelum shattered?"
+rogare</textarea>
+    
+    <button onclick="executere()">Executere Scripturam</button>
+    
+    <div id="output">Interroga deos...</div>
+</div>
+
+<script>
+const ИНСТРУМЕНТЫ = {
+    creare: (nomine, valor) => window[nomine] = valor,
+    si: (conditio, actio) => { if(conditio) actio(); },
+    pro_singulo: (regula, actio) => regula.forEach(actio),
+    aequale: (a, b) => a === b,
+    incipit_cum: (textus, initium) => textus.startsWith(initium)
+};
+
+ИНСТРУМЕНТЫ.creare("executere", async function() {
+    ИНСТРУМЕНТЫ.creare("textarea", document.getElementById('codeArea').value);
+    ИНСТРУМЕНТЫ.creare("fenestra", document.getElementById('output'));
+    
+    fenestra.innerHTML = "";
+    
+    ИНСТРУМЕНТЫ.creare("lineae", textarea.split('\n'));
+    ИНСТРУМЕНТЫ.creare("responsa", ["SIC", "NON"]);
+    
+    ИНСТРУМЕНТЫ.pro_singulo(lineae, async function(linea) {
+        linea = linea.trim();
+        
+        ИНСТРУМЕНТЫ.si(ИНСТРУМЕНТЫ.incipit_cum(linea, 'scribere'), function() {
+            ИНСТРУМЕНТЫ.creare("textus", linea.match(/"([^"]+)"/));
+            ИНСТРУМЕНТЫ.si(textus, function() {
+                fenestra.innerHTML += `<div style="color:#8a7355;">${textus[1]}</div>`;
+            });
+        });
+        
+        ИНСТРУМЕНТЫ.si(ИНСТРУМЕНТЫ.incipit_cum(linea, 'rogare'), async function() {
+            fenestra.innerHTML += `<div style="color:#666; font-style:italic;">Oraculum cum diis consulit...</div>`;
+            
+            await new Promise(r => setTimeout(r, 1500));
+            const loading = fenestra.querySelector('div:last-child');
+            if(loading) loading.remove();
+            
+            ИНСТРУМЕНТЫ.creare("num_aleatorium", Math.floor(Math.random() * 2));
+            ИНСТРУМЕНТЫ.creare("fatum", responsa[num_aleatorium]);
+            
+            fenestra.innerHTML += `
+                <div style="font-size:14px; color:#666; margin-top:15px;">Dictum Oraculi:</div>
+                <div style="font-weight:bold; font-size:28px; color:#d4af37;">${fatum}</div>
+            `;
+        });
+    });
+});
+</script>
+
+</body>
+</html>
+       
